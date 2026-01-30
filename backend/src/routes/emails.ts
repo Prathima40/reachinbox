@@ -1,6 +1,6 @@
 import { Router, Response } from "express";
 import { AuthRequest, authMiddleware } from "../middleware/auth";
-import { emailQueueManager } from "../index";
+import { emailQueueManager } from "../index.js";
 
 const router = Router();
 

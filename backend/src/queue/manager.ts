@@ -19,7 +19,7 @@ interface EmailJobData {
 
 export class EmailQueueManager {
   private queue: Queue;
-  private worker: Worker;
+  private worker!: Worker;
   private queueEvents: QueueEvents;
   private readonly QUEUE_NAME = "email-scheduler";
 
@@ -53,19 +53,19 @@ export class EmailQueueManager {
       },
     });
 
-    this.worker.on("completed", (job) => {
+    this.worker.on("completed", (job: any) => {
       console.log(`✅ Job ${job.id} completed`);
     });
 
-    this.worker.on("failed", (job, err) => {
+    this.worker.on("failed", (job: any, err: any) => {
       console.error(`❌ Job ${job?.id} failed:`, err.message);
     });
 
-    this.queueEvents.on("completed", async (data) => {
+    this.queueEvents.on("completed", async (data: any) => {
       await this.updateEmailStatus(data.jobId, "sent");
     });
 
-    this.queueEvents.on("failed", async (data) => {
+    this.queueEvents.on("failed", async (data: any) => {
       console.error(`Job ${data.jobId} failed at ${new Date()}`);
     });
 
